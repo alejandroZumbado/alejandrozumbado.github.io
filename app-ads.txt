@@ -1,0 +1,11 @@
+# app-ads.txt de Drixwave (Alejandro Zumbado) — UN archivo para TODOS los juegos (TSD, CAN, ...).
+# Google Play y las redes lo leen en la RAIZ del "sitio web del desarrollador":
+#   https://alejandrozumbado.github.io/app-ads.txt
+# Ese mismo sitio (https://alejandrozumbado.github.io/) va como "sitio web" en la ficha de Play de cada juego.
+#
+# PENDIENTE (Alejandro): pegar debajo las lineas que da LevelPlay
+#   (platform.ironsrc.com -> LevelPlay -> Apps -> app-ads.txt / "Copy lines"),
+#   y las de AdMob si algun dia se agrega. Sin lineas reales este archivo no autoriza nada.
+# Formato de cada linea: dominio, id-de-cuenta, DIRECT|RESELLER, id-certificacion
+#
+# >>> PEGAR AQUI LAS LINEAS DE LEVELPLAY <<<
