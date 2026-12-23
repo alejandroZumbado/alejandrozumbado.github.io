@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.drixwave.tintedshowdown",
+      "sha256_cert_fingerprints": [
+        "EB:EF:5C:1E:CB:30:43:1A:49:C2:DE:35:D5:11:63:C4:44:F8:95:8C:C3:16:45:6A:32:30:CE:B6:F4:84:03:DB"
+      ]
+    }
+  }
+]
