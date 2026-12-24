@@ -61,8 +61,8 @@
   <div class="actions">
     <a class="btn primary" id="open-app" href="#" hidden>Abrir en la app</a>
     <a class="btn" id="play-web" href="https://alejandrozumbado.github.io/tinted-showdown-build/">Jugar en el navegador</a>
-    <!-- Store listing: 404 until the game is published on Google Play. -->
-    <a class="btn" id="store" href="https://play.google.com/store/apps/details?id=com.drixwave.tintedshowdown">Descargar en Google Play</a>
+    <!-- Hidden until the game is published on Google Play (see STORE_LIVE). -->
+    <a class="btn" id="store" hidden href="https://play.google.com/store/apps/details?id=com.drixwave.tintedshowdown">Descargar en Google Play</a>
   </div>
 </main>
 <script>
@@ -71,6 +71,10 @@
   const SCHEME = 'drixwave-tintedshowdown';
   const WEB_GAME = 'https://alejandrozumbado.github.io/tinted-showdown-build/';
   const STORE = 'https://play.google.com/store/apps/details?id=' + PACKAGE;
+  // Set to true once the listing is public: until then the store link is a 404, so the button
+  // stays hidden and phones without the app fall back to the browser game.
+  const STORE_LIVE = false;
+  document.getElementById('store').hidden = !STORE_LIVE;
 
   const raw = (new URL(location.href).searchParams.get('c') || '').trim().toUpperCase();
   const code = /^[A-Z0-9]{4,12}$/.test(raw) ? raw : null;
@@ -78,14 +82,15 @@
   if (code) {
     document.getElementById('room').hidden = false;
     document.getElementById('code').textContent = code;
-    document.getElementById('play-web').href = WEB_GAME + '?sala=' + encodeURIComponent(code);
+    const webRoom = WEB_GAME + '?sala=' + encodeURIComponent(code);
+    document.getElementById('play-web').href = webRoom;
 
-    // Android: intent URL opens the app if installed, else Chrome goes to the store.
+    // Android: intent URL opens the app if installed, else Chrome opens the fallback.
     // Other systems: plain custom scheme (does nothing if the app isn't there).
     const openApp = document.getElementById('open-app');
     const isAndroid = /Android/i.test(navigator.userAgent);
     openApp.href = isAndroid
-      ? `intent://sala/${code}#Intent;scheme=${SCHEME};package=${PACKAGE};S.browser_fallback_url=${encodeURIComponent(STORE)};end`
+      ? `intent://sala/${code}#Intent;scheme=${SCHEME};package=${PACKAGE};S.browser_fallback_url=${encodeURIComponent(STORE_LIVE ? STORE : webRoom)};end`
       : `${SCHEME}://sala/${code}`;
     openApp.hidden = !isAndroid; // the app is Android-only: elsewhere offer only web/store
   } else {
