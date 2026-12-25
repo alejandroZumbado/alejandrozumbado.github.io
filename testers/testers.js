@@ -12,6 +12,7 @@ const done = document.querySelector('#done');
 const picks = [...form.querySelectorAll('[name="juegos"]')];
 const opened = performance.now();
 let sending = false;
+let sent = null; // last sign-up, kept only in this page so the email can be sent again
 
 if (ENDPOINT) startCounts(ENDPOINT, document.documentElement.lang);
 
@@ -44,6 +45,14 @@ form.correo.addEventListener('blur', () => setTimeout(() => { if (form.correo.va
 
 const say = (text) => { status.textContent = text; status.classList.toggle('on', !!text); };
 
+// text/plain on purpose: Apps Script cannot answer the CORS preflight that JSON would trigger.
+const post = async (data) => (await fetch(ENDPOINT, {
+  method: 'POST',
+  headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+  body: JSON.stringify(data),
+  signal: AbortSignal.timeout(30000),
+})).json();
+
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   if (sending) return;
@@ -60,26 +69,23 @@ form.addEventListener('submit', async (e) => {
   try {
     // A real person needs over 2 s; wait instead of failing if autofill was very quick.
     await new Promise((ok) => setTimeout(ok, Math.max(0, 2100 - (performance.now() - opened))));
-    // text/plain on purpose: Apps Script cannot answer the CORS preflight that JSON would trigger.
-    const res = await fetch(ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
-        accion: 'alta', correo: form.correo.value, juegos: picks.filter((p) => p.checked).map((p) => p.value),
-        android: form.android.checked, mayor: form.mayor.checked, idioma: document.documentElement.lang,
-        apodo: form.apodo.value, ms: Math.round(performance.now() - opened),
-      }),
-      signal: AbortSignal.timeout(30000),
-    });
-    const r = await res.json();
+    const data = {
+      accion: 'alta', correo: form.correo.value, juegos: picks.filter((p) => p.checked).map((p) => p.value),
+      android: form.android.checked, mayor: form.mayor.checked, idioma: document.documentElement.lang,
+      apodo: form.apodo.value, ms: Math.round(performance.now() - opened),
+    };
+    const r = await post(data);
     if (r.ok) {
       form.hidden = true;
       done.hidden = false;
       document.dispatchEvent(new CustomEvent('apuntado', { detail: picks.filter((p) => p.checked).map((p) => p.value) })); // portada.js celebrates
       const groups = r.grupos ?? [];
       document.querySelector('#con-grupos').hidden = !groups.length;
-      document.querySelector('#sin-grupos').hidden = !!groups.length;
       showGroups(document.querySelector('#grupos'), groups, T.unirme, (g) => g.url);
+      document.querySelector('#correo-b').open = !groups.length; // without groups, the email is the only way
+      sent = data;
+      document.querySelector('#enviado-a').textContent = data.correo;
+      startResend();
       done.querySelector('h2').focus();
       form.correo.value = '';
     } else if (r.error === 'correo') { setError(form.correo, T.correo); form.correo.focus(); }
@@ -93,7 +99,65 @@ form.addEventListener('submit', async (e) => {
   }
 });
 
+// Marks which groups were opened. Google does not tell this page whether the person really joined.
+document.querySelector('#grupos').addEventListener('click', (e) => {
+  const link = e.target.closest('.join');
+  if (!link || link.classList.contains('opened')) return;
+  link.classList.add('opened');
+  const said = document.createElement('span');
+  said.className = 'visually-hidden';
+  said.textContent = ` (${T.abierto})`;
+  link.append(said);
+});
+
+/* ---- send the email again ----
+   It repeats the same sign-up. The service decides whether an email really goes out, with these same waits
+   (ESPERAS_REENVIO in Codigo.gs), and never says so: that would tell who is on the list. */
+const WAITS = [2 * 60, 15 * 60]; // seconds before the 2nd and the 3rd email
+const again = document.querySelector('#reenviar');
+const note = document.querySelector('#reenvio');
+let round = 0;
+let readyAt = 0;
+let clock;
+
+const locked = (on) => again.setAttribute('aria-disabled', String(on));
+
+function tick() {
+  const left = Math.ceil((readyAt - Date.now()) / 1000);
+  locked(left > 0);
+  if (left > 0) again.textContent = T.reenviarEn.replace('%', `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`);
+  else { clearInterval(clock); again.textContent = T.reenviar; }
+}
+
+function wait() {
+  clearInterval(clock);
+  again.hidden = round >= WAITS.length;
+  if (again.hidden) return;
+  readyAt = Date.now() + (WAITS[round] + 5) * 1000; // a little later than the service, so it never arrives early
+  clock = setInterval(tick, 1000);
+  tick();
+}
+
+function startResend() { round = 0; note.textContent = ''; wait(); }
+
+again.addEventListener('click', async () => {
+  if (again.getAttribute('aria-disabled') === 'true' || !sent) return;
+  const mine = sent;
+  locked(true);
+  again.textContent = T.enviando;
+  note.textContent = '';
+  let r;
+  try { r = await post({ ...mine, ms: Math.round(performance.now() - opened) }); } catch { r = null; } // shown just below
+  if (sent !== mine) return; // they went back to sign up another email meanwhile
+  if (!r?.ok) { note.textContent = r?.error === 'lleno' ? T.lleno : T.reenvioFallo; again.textContent = T.reenviar; locked(false); return; }
+  round++;
+  note.textContent = round >= WAITS.length ? T.sinmas : T.reenviado;
+  wait();
+});
+
 document.querySelector('#otro').addEventListener('click', () => {
+  sent = null;
+  clearInterval(clock);
   done.hidden = true;
   form.hidden = false;
   form.correo.focus();

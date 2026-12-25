@@ -95,6 +95,23 @@ p { text-wrap: pretty; }
 }
 .send button:hover, .btn:hover { text-decoration: underline; text-underline-offset: .25em; }
 .send button:focus-visible, .btn:focus-visible { outline-color: var(--ink); }
+.btn.line { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 3px var(--ink); }
+.btn.line[aria-disabled="true"] { box-shadow: inset 0 0 0 3px #6b7285; color: #4a5268; cursor: default; text-decoration: none; font-variant-numeric: tabular-nums; }
+.mailbox { inline-size: 100%; margin-block: .75rem 2rem; padding: 1.4rem 1.6rem 1.5rem; border: 5px solid var(--ink); border-radius: 1.1rem; background: #fff; }
+.mailbox h3 { font-size: 2rem; line-height: 1.2; }
+.mailbox .joins { margin-block: 1.1rem; }
+.mailbox .join { font-size: 1.375rem; }
+.join.opened::before { content: "✓" / ""; display: inline-block; inline-size: 1.6rem; margin-inline-end: .6rem; border-radius: 50%; background: var(--ink); color: #fff; font-size: 1.05rem; line-height: 1.6rem; text-align: center; }
+.planb { inline-size: 100%; margin-block-end: 1.5rem; }
+.planb summary { padding-block: .6rem; cursor: pointer; font-size: 1.125rem; font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
+.done .planb p { margin-block: .4rem .8rem; font-size: 1.125rem; }
+.mailbox p { margin-block: .4rem; overflow-wrap: anywhere; }
+.mailbox .spam { margin-block: .9rem; padding: .7rem 1rem; border-radius: .6rem; background: var(--gold); font-size: 1.5rem; font-weight: 700; line-height: 1.3; }
+.planb dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .2rem 1rem; margin: 0 0 1.1rem; }
+.planb dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.acts { display: flex; flex-wrap: wrap; gap: .75rem; }
+.planb #reenvio:empty { display: none; }
+@media (max-width: 40rem) { .mailbox { padding: 1.1rem 1.1rem 1.25rem; } .planb dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .planb dd { margin-block-end: .4rem; } .mailbox .joins { flex-direction: column; } .mailbox .join { display: block; padding-inline: .9rem; font-size: 1.2rem; } }
 .send button[aria-disabled="true"] { background: #4a5268; cursor: default; text-decoration: none; }
 .send p { margin-block-start: .85rem; max-inline-size: 46ch; font-size: 1.0625rem; }
 .trap { position: absolute; inset-inline-start: -9999px; }

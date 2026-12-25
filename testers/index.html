@@ -25,10 +25,10 @@
 <meta name="theme-color" content="#f7b43c">
 <link rel="icon" href="/testers/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/boldonse.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/testers/testers.css">
-<link rel="stylesheet" href="/testers/portada.css">
-<script type="application/json" id="texts">{"juegos": "Elige al menos un juego.", "falta": "Escribe tu correo.", "correo": "Revisa el correo: tiene que ser como nombre@gmail.com.", "android": "Las pruebas son solo en Android. Marca la casilla si tienes uno.", "mayor": "Solo pueden apuntarse mayores de 18 años.", "cerrado": "Las inscripciones todavía no están abiertas. No guardamos tu correo.", "unirme": "Entrar al grupo de %", "enviando": "Enviando…", "enviar": "Apuntarme", "lleno": "Hoy se apuntó mucha gente. Prueba de nuevo mañana.", "fallo": "No pudimos apuntarte. Espera un minuto y toca Apuntarme otra vez.", "sinred": "Parece que no tienes conexión. Conéctate y toca Apuntarme otra vez."}</script>
-<script type="module" src="/testers/testers.js"></script>
+<link rel="stylesheet" href="/testers/testers.css?v=2">
+<link rel="stylesheet" href="/testers/portada.css?v=2">
+<script type="application/json" id="texts">{"juegos": "Elige al menos un juego.", "falta": "Escribe tu correo.", "correo": "Revisa el correo: tiene que ser como nombre@gmail.com.", "android": "Las pruebas son solo en Android. Marca la casilla si tienes uno.", "mayor": "Solo pueden apuntarse mayores de 18 años.", "cerrado": "Las inscripciones todavía no están abiertas. No guardamos tu correo.", "unirme": "Entrar al grupo de %", "enviando": "Enviando…", "enviar": "Apuntarme", "lleno": "Hoy se apuntó mucha gente. Prueba de nuevo mañana.", "fallo": "No pudimos apuntarte. Espera un minuto y toca Apuntarme otra vez.", "reenviar": "Reenviar el correo", "reenviarEn": "Reenviar en %", "reenviado": "Listo, pedimos otro envío. Puede tardar un poco; mira también en Spam.", "sinmas": "Ya lo pedimos varias veces. Busca en Spam o escríbenos a drixwave29@gmail.com.", "reenvioFallo": "No pudimos reenviarlo. Prueba otra vez en un momento.", "abierto": "abierto", "sinred": "Parece que no tienes conexión. Conéctate y toca Apuntarme otra vez."}</script>
+<script type="module" src="/testers/testers.js?v=2"></script>
 <script type="module" src="/testers/portada.js"></script>
 </head>
 <body>
@@ -152,12 +152,26 @@
   <div class="done">
     <div class="party" id="party" aria-hidden="true"></div>
     <h2 tabindex="-1">Ya casi está</h2>
-    <div id="con-grupos" hidden>
-      <p>Entra al grupo de cada juego y toca «Unirse al grupo». Usa la misma cuenta de Google del correo que escribiste: así Google Play te da acceso.</p>
+    <!-- One step on purpose: joining the group with the same Google account also confirms the person (anotarMiembros_ in Codigo.gs). -->
+    <div class="mailbox" id="con-grupos" hidden>
+      <h3>Entra al grupo</h3>
+      <p>Toca el botón de cada juego y luego «Unirse al grupo». Usa este mismo Gmail: <b id="enviado-a"></b></p>
       <ul class="joins" id="grupos" role="list"></ul>
-      <p>También te enviamos un mensaje para confirmar tu correo y poder avisarte. Si ya te habías apuntado, ahí mismo te lo decimos. Puede tardar un poco; mira también en spam.</p>
+      <p class="spam">Con eso terminas. No hace falta abrir el correo de confirmación.</p>
     </div>
-    <p id="sin-grupos">Si la dirección está bien escrita, te llegará un mensaje para confirmarla. Si ya te habías apuntado, ahí mismo te lo decimos. Puede tardar un poco; mira también en spam.</p>
+    <!-- Plan B. The first real person found our message in Spam (2026-12-25). The subject must match ASUNTO in Codigo.gs. -->
+    <details class="planb" id="correo-b">
+      <summary>¿No pudiste entrar al grupo? Confirma desde el correo</summary>
+      <p>Confirmar por correo nos deja avisarte, pero no da acceso al juego: para probarlo tendrás que entrar al grupo.</p>
+      <p>Busca este mensaje. Si no está, mira en Spam y toca «No es spam».</p>
+      <dl><dt>De</dt><dd>drixwave29@gmail.com</dd><dt>Asunto</dt><dd>Tu inscripción para probar los juegos de Drixwave</dd></dl>
+      <div class="acts">
+        <!-- This search also looks inside Spam, which Gmail leaves out by default. -->
+        <a class="btn" href="https://mail.google.com/mail/#search/in%3Aanywhere+from%3Adrixwave29%40gmail.com" target="_blank" rel="noopener noreferrer">Abrir Gmail</a>
+        <button class="btn line" type="button" id="reenviar">Reenviar el correo</button>
+      </div>
+      <p id="reenvio" role="status"></p>
+    </details>
     <button class="btn" type="button" id="otro">Apuntar otro correo</button>
   </div>
 </section>

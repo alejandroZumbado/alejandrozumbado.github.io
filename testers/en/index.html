@@ -25,10 +25,10 @@
 <meta name="theme-color" content="#f7b43c">
 <link rel="icon" href="/testers/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/boldonse.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/testers/testers.css">
-<link rel="stylesheet" href="/testers/portada.css">
-<script type="application/json" id="texts">{"juegos": "Choose at least one game.", "falta": "Enter your email.", "correo": "Check the email: it should look like name@gmail.com.", "android": "Tests are Android only. Tick the box if you have one.", "mayor": "Only people 18 or older can sign up.", "cerrado": "Sign-ups are not open yet. We did not save your email.", "unirme": "Open the % group", "enviando": "Sending…", "enviar": "Sign up", "lleno": "Many people signed up today. Try again tomorrow.", "fallo": "We could not sign you up. Wait a minute and tap Sign up again.", "sinred": "You seem to be offline. Connect and tap Sign up again."}</script>
-<script type="module" src="/testers/testers.js"></script>
+<link rel="stylesheet" href="/testers/testers.css?v=2">
+<link rel="stylesheet" href="/testers/portada.css?v=2">
+<script type="application/json" id="texts">{"juegos": "Choose at least one game.", "falta": "Enter your email.", "correo": "Check the email: it should look like name@gmail.com.", "android": "Tests are Android only. Tick the box if you have one.", "mayor": "Only people 18 or older can sign up.", "cerrado": "Sign-ups are not open yet. We did not save your email.", "unirme": "Open the % group", "enviando": "Sending…", "enviar": "Sign up", "lleno": "Many people signed up today. Try again tomorrow.", "fallo": "We could not sign you up. Wait a minute and tap Sign up again.", "reenviar": "Send the email again", "reenviarEn": "Send again in %", "reenviado": "Done, we asked for another email. It may take a moment; check Spam too.", "sinmas": "We have asked for it several times. Look in Spam or write to us at drixwave29@gmail.com.", "reenvioFallo": "We could not send it again. Try again in a moment.", "abierto": "opened", "sinred": "You seem to be offline. Connect and tap Sign up again."}</script>
+<script type="module" src="/testers/testers.js?v=2"></script>
 <script type="module" src="/testers/portada.js"></script>
 </head>
 <body>
@@ -152,12 +152,26 @@
   <div class="done">
     <div class="party" id="party" aria-hidden="true"></div>
     <h2 tabindex="-1">Almost there</h2>
-    <div id="con-grupos" hidden>
-      <p>Open the group for each game and tap “Join group”. Use the same Google account as the email you entered: that is how Google Play gives you access.</p>
+    <!-- One step on purpose: joining the group with the same Google account also confirms the person (anotarMiembros_ in Codigo.gs). -->
+    <div class="mailbox" id="con-grupos" hidden>
+      <h3>Join the group</h3>
+      <p>Tap the button for each game, then “Join group”. Use this same Gmail: <b id="enviado-a"></b></p>
       <ul class="joins" id="grupos" role="list"></ul>
-      <p>We also sent you a message to confirm your email, so we can let you know when it is ready. If you had already signed up, that message will tell you. It may take a moment; check spam too.</p>
+      <p class="spam">That is all. You do not need to open the confirmation email.</p>
     </div>
-    <p id="sin-grupos">If the address is correct, you will get a message to confirm it. If you had already signed up, that message will tell you. It may take a moment; check spam too.</p>
+    <!-- Plan B. The first real person found our message in Spam (2026-12-25). The subject must match ASUNTO in Codigo.gs. -->
+    <details class="planb" id="correo-b">
+      <summary>Could not join the group? Confirm from the email</summary>
+      <p>Confirming by email lets us write to you, but it does not give access to the game: to test it you will need to join the group.</p>
+      <p>Look for this message. If it is not there, look in Spam and tap “Not spam”.</p>
+      <dl><dt>From</dt><dd>drixwave29@gmail.com</dd><dt>Subject</dt><dd>Your sign-up to test the Drixwave games</dd></dl>
+      <div class="acts">
+        <!-- This search also looks inside Spam, which Gmail leaves out by default. -->
+        <a class="btn" href="https://mail.google.com/mail/#search/in%3Aanywhere+from%3Adrixwave29%40gmail.com" target="_blank" rel="noopener noreferrer">Open Gmail</a>
+        <button class="btn line" type="button" id="reenviar">Send the email again</button>
+      </div>
+      <p id="reenvio" role="status"></p>
+    </details>
     <button class="btn" type="button" id="otro">Sign up another email</button>
   </div>
 </section>
