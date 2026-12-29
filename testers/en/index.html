@@ -27,7 +27,7 @@
 <link rel="preload" href="/fonts/boldonse.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/testers/testers.css?v=2">
 <link rel="stylesheet" href="/testers/portada.css?v=2">
-<script type="application/json" id="texts">{"juegos": "Choose at least one game.", "falta": "Enter your email.", "correo": "Check the email: it should look like name@gmail.com.", "android": "Tests are Android only. Tick the box if you have one.", "mayor": "Only people 18 or older can sign up.", "cerrado": "Sign-ups are not open yet. We did not save your email.", "unirme": "Open the % group", "enviando": "Sending…", "enviar": "Sign up", "lleno": "Many people signed up today. Try again tomorrow.", "fallo": "We could not sign you up. Wait a minute and tap Sign up again.", "reenviar": "Send the email again", "reenviarEn": "Send again in %", "reenviado": "Done, we asked for another email. It may take a moment; check Spam too.", "sinmas": "We have asked for it several times. Look in Spam or write to us at drixwave29@gmail.com.", "reenvioFallo": "We could not send it again. Try again in a moment.", "abierto": "opened", "sinred": "You seem to be offline. Connect and tap Sign up again."}</script>
+<script type="application/json" id="texts">{"juegos": "Choose at least one game.", "falta": "Enter your email.", "correo": "Check the email: it should look like name@gmail.com.", "android": "Tests are Android only. Tick the box if you have one.", "mayor": "Only people 18 or older can sign up.", "cerrado": "Sign-ups are not open yet. We did not save your email.", "unirme": "Join the testers group", "enviando": "Sending…", "enviar": "Sign up", "lleno": "Many people signed up today. Try again tomorrow.", "fallo": "We could not sign you up. Wait a minute and tap Sign up again.", "reenviar": "Send the email again", "reenviarEn": "Send again in %", "reenviado": "Done, we asked for another email. It may take a moment; check Spam too.", "sinmas": "We have asked for it several times. Look in Spam or write to us at drixwave29@gmail.com.", "reenvioFallo": "We could not send it again. Try again in a moment.", "abierto": "opened", "sinred": "You seem to be offline. Connect and tap Sign up again."}</script>
 <script type="module" src="/testers/testers.js?v=2"></script>
 <script type="module" src="/testers/portada.js"></script>
 </head>
@@ -83,36 +83,36 @@
     </div>
     <button type="button" class="pause" id="pause" data-pause="Pause" data-play="Animate" aria-label="Pause" hidden></button>
     <fieldset class="dock" id="juegos">
-      <legend><span class="num" aria-hidden="true">1</span><span class="what">Choose your games</span> <span class="how">Tap one or more.</span></legend>
+      <legend><span class="num" aria-hidden="true">1</span><span class="what">Choose your games</span> <span class="how">All are already selected.</span></legend>
       <p class="error" id="e-juegos"></p>
       <div class="tiles">
         <label class="tile cannons">
           <picture><source type="image/avif" srcset="/testers/img/cannons-256.avif"><img class="token" src="/testers/img/cannons-256.webp" width="256" height="256" alt=""></picture>
-          <input type="checkbox" name="juegos" value="cannons" data-error="e-juegos">
+          <input type="checkbox" name="juegos" value="cannons" checked data-error="e-juegos">
           <span class="name"><b>Cannons</b><small>Stop the pirates with cannon fire.</small></span>
           <span class="count" data-count="cannons"><span class="pieces" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>We need 12 people</span></span>
         </label>
         <label class="tile shatterlink">
           <picture><source type="image/avif" srcset="/testers/img/shatterlink-256.avif"><img class="token" src="/testers/img/shatterlink-256.webp" width="256" height="256" alt=""></picture>
-          <input type="checkbox" name="juegos" value="shatterlink">
+          <input type="checkbox" name="juegos" value="shatterlink" checked>
           <span class="name"><b>Shatterlink</b><small>Shatter glass worlds as a duo.</small></span>
           <span class="count" data-count="shatterlink"><span class="pieces" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>We need 12 people</span></span>
         </label>
         <label class="tile tinted">
           <picture><source type="image/avif" srcset="/testers/img/tinted-256.avif"><img class="token" src="/testers/img/tinted-256.webp" width="256" height="256" alt=""></picture>
-          <input type="checkbox" name="juegos" value="tinted">
+          <input type="checkbox" name="juegos" value="tinted" checked>
           <span class="name"><b>Tinted Showdown</b><small>Pick a color and read your rival’s.</small></span>
           <span class="count" data-count="tinted"><span class="pieces" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>We need 12 people</span></span>
         </label>
         <label class="tile dejafight">
           <picture><source type="image/avif" srcset="/testers/img/dejafight-256.avif"><img class="token" src="/testers/img/dejafight-256.webp" width="256" height="256" alt=""></picture>
-          <input type="checkbox" name="juegos" value="dejafight">
+          <input type="checkbox" name="juegos" value="dejafight" checked>
           <span class="name"><b>Déjà Fight</b><small>Your own moves fight back.</small></span>
           <span class="count" data-count="dejafight"><span class="pieces" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>We need 12 people</span></span>
         </label>
         <label class="tile mundito">
           <picture><source type="image/avif" srcset="/testers/img/mundito-256.avif"><img class="token" src="/testers/img/mundito-256.webp" width="256" height="256" alt=""></picture>
-          <input type="checkbox" name="juegos" value="mundito">
+          <input type="checkbox" name="juegos" value="mundito" checked>
           <span class="name"><b>Mundito</b><small>App for couples: play and draw live. In Spanish.</small></span>
           <span class="count" data-count="mundito"><span class="pieces" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>We need 12 people</span></span>
         </label>
@@ -141,7 +141,7 @@
         <div class="trap" aria-hidden="true"><label>Leave this field empty <input name="apodo" tabindex="-1" autocomplete="off"></label></div>
         <button type="submit">Sign up</button>
         <p class="error" id="status" role="status"></p>
-        <p>By tapping Sign up you agree that we use your email only for these tests. You can delete it at any time from any of our messages. <a href="/testers/privacidad/#en">Privacy notice</a></p>
+        <p>By tapping Sign up you agree that we use your email for tests of Drixwave games and apps, including future ones. You can delete it at any time from any of our messages. <a href="/testers/privacidad/#en">Privacy notice</a></p>
         <noscript><p><strong>To sign up you need to turn on JavaScript in your browser.</strong></p></noscript>
       </div>
     </div>
@@ -154,8 +154,8 @@
     <h2 tabindex="-1">Almost there</h2>
     <!-- One step on purpose: joining the group with the same Google account also confirms the person (anotarMiembros_ in Codigo.gs). -->
     <div class="mailbox" id="con-grupos" hidden>
-      <h3>Join the group</h3>
-      <p>Tap the button for each game, then “Join group”. Use this same Gmail: <b id="enviado-a"></b></p>
+      <h3>Last step: one button</h3>
+      <p>Tap the button, then “Join group”. A “no permission” message is normal. Use this same Gmail: <b id="enviado-a"></b></p>
       <ul class="joins" id="grupos" role="list"></ul>
       <p class="spam">That is all. You do not need to open the confirmation email.</p>
     </div>
@@ -179,7 +179,7 @@
 <section class="wave steps" aria-labelledby="how">
   <h2 id="how">What happens next</h2>
   <ol role="list">
-    <li class="cannons"><picture><source type="image/avif" srcset="/testers/img/cannons-256.avif"><img src="/testers/img/cannons-256.webp" width="256" height="256" alt="" loading="lazy"></picture><h3>You sign up</h3><p>Leave your email and join the Google Group for each game with one button. Nobody else can see who is in the group.</p></li>
+    <li class="cannons"><picture><source type="image/avif" srcset="/testers/img/cannons-256.avif"><img src="/testers/img/cannons-256.webp" width="256" height="256" alt="" loading="lazy"></picture><h3>You sign up</h3><p>Leave your email and join one Google Group that works for every game. Nobody else can see who is in the group.</p></li>
     <li class="shatterlink"><picture><source type="image/avif" srcset="/testers/img/shatterlink-256.avif"><img src="/testers/img/shatterlink-256.webp" width="256" height="256" alt="" loading="lazy"></picture><h3>You get the invitation</h3><p>When a game is ready to test, we write to you with the link to the test. There are no dates yet.</p></li>
     <li class="mundito"><picture><source type="image/avif" srcset="/testers/img/mundito-256.avif"><img src="/testers/img/mundito-256.webp" width="256" height="256" alt="" loading="lazy"></picture><h3>You test it for 14 days</h3><p>Open the link, accept the test and install the game. Keep it installed for 14 days in a row and tell us what breaks. If you do not accept the test, it does not count.</p></li>
   </ol>

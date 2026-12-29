@@ -27,7 +27,7 @@
 <link rel="preload" href="/fonts/boldonse.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/testers/testers.css?v=2">
 <link rel="stylesheet" href="/testers/portada.css?v=2">
-<script type="application/json" id="texts">{"juegos": "Elige al menos un juego.", "falta": "Escribe tu correo.", "correo": "Revisa el correo: tiene que ser como nombre@gmail.com.", "android": "Las pruebas son solo en Android. Marca la casilla si tienes uno.", "mayor": "Solo pueden apuntarse mayores de 18 años.", "cerrado": "Las inscripciones todavía no están abiertas. No guardamos tu correo.", "unirme": "Entrar al grupo de %", "enviando": "Enviando…", "enviar": "Apuntarme", "lleno": "Hoy se apuntó mucha gente. Prueba de nuevo mañana.", "fallo": "No pudimos apuntarte. Espera un minuto y toca Apuntarme otra vez.", "reenviar": "Reenviar el correo", "reenviarEn": "Reenviar en %", "reenviado": "Listo, pedimos otro envío. Puede tardar un poco; mira también en Spam.", "sinmas": "Ya lo pedimos varias veces. Busca en Spam o escríbenos a drixwave29@gmail.com.", "reenvioFallo": "No pudimos reenviarlo. Prueba otra vez en un momento.", "abierto": "abierto", "sinred": "Parece que no tienes conexión. Conéctate y toca Apuntarme otra vez."}</script>
+<script type="application/json" id="texts">{"juegos": "Elige al menos un juego.", "falta": "Escribe tu correo.", "correo": "Revisa el correo: tiene que ser como nombre@gmail.com.", "android": "Las pruebas son solo en Android. Marca la casilla si tienes uno.", "mayor": "Solo pueden apuntarse mayores de 18 años.", "cerrado": "Las inscripciones todavía no están abiertas. No guardamos tu correo.", "unirme": "Unirme al grupo de testers", "enviando": "Enviando…", "enviar": "Apuntarme", "lleno": "Hoy se apuntó mucha gente. Prueba de nuevo mañana.", "fallo": "No pudimos apuntarte. Espera un minuto y toca Apuntarme otra vez.", "reenviar": "Reenviar el correo", "reenviarEn": "Reenviar en %", "reenviado": "Listo, pedimos otro envío. Puede tardar un poco; mira también en Spam.", "sinmas": "Ya lo pedimos varias veces. Busca en Spam o escríbenos a drixwave29@gmail.com.", "reenvioFallo": "No pudimos reenviarlo. Prueba otra vez en un momento.", "abierto": "abierto", "sinred": "Parece que no tienes conexión. Conéctate y toca Apuntarme otra vez."}</script>
 <script type="module" src="/testers/testers.js?v=2"></script>
 <script type="module" src="/testers/portada.js"></script>
 </head>
@@ -83,36 +83,36 @@
     </div>
     <button type="button" class="pause" id="pause" data-pause="Pausar" data-play="Animar" aria-label="Pausar" hidden></button>
     <fieldset class="dock" id="juegos">
-      <legend><span class="num" aria-hidden="true">1</span><span class="what">Elige tus juegos</span> <span class="how">Toca uno o varios.</span></legend>
+      <legend><span class="num" aria-hidden="true">1</span><span class="what">Elige tus juegos</span> <span class="how">Ya vienen todos marcados.</span></legend>
       <p class="error" id="e-juegos"></p>
       <div class="tiles">
         <label class="tile cannons">
           <picture><source type="image/avif" srcset="/testers/img/cannons-256.avif"><img class="token" src="/testers/img/cannons-256.webp" width="256" height="256" alt=""></picture>
-          <input type="checkbox" name="juegos" value="cannons" data-error="e-juegos">
+          <input type="checkbox" name="juegos" value="cannons" checked data-error="e-juegos">
           <span class="name"><b>Cannons</b><small>Frena a los piratas a cañonazos.</small></span>
           <span class="count" data-count="cannons"><span class="pieces" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Buscamos 12 personas</span></span>
         </label>
         <label class="tile shatterlink">
           <picture><source type="image/avif" srcset="/testers/img/shatterlink-256.avif"><img class="token" src="/testers/img/shatterlink-256.webp" width="256" height="256" alt=""></picture>
-          <input type="checkbox" name="juegos" value="shatterlink">
+          <input type="checkbox" name="juegos" value="shatterlink" checked>
           <span class="name"><b>Shatterlink</b><small>Rompan cristal en pareja.</small></span>
           <span class="count" data-count="shatterlink"><span class="pieces" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Buscamos 12 personas</span></span>
         </label>
         <label class="tile tinted">
           <picture><source type="image/avif" srcset="/testers/img/tinted-256.avif"><img class="token" src="/testers/img/tinted-256.webp" width="256" height="256" alt=""></picture>
-          <input type="checkbox" name="juegos" value="tinted">
+          <input type="checkbox" name="juegos" value="tinted" checked>
           <span class="name"><b>Tinted Showdown</b><small>Elige color y adivina el del rival.</small></span>
           <span class="count" data-count="tinted"><span class="pieces" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Buscamos 12 personas</span></span>
         </label>
         <label class="tile dejafight">
           <picture><source type="image/avif" srcset="/testers/img/dejafight-256.avif"><img class="token" src="/testers/img/dejafight-256.webp" width="256" height="256" alt=""></picture>
-          <input type="checkbox" name="juegos" value="dejafight">
+          <input type="checkbox" name="juegos" value="dejafight" checked>
           <span class="name"><b>Déjà Fight</b><small>Tus jugadas vuelven a pelear.</small></span>
           <span class="count" data-count="dejafight"><span class="pieces" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Buscamos 12 personas</span></span>
         </label>
         <label class="tile mundito">
           <picture><source type="image/avif" srcset="/testers/img/mundito-256.avif"><img class="token" src="/testers/img/mundito-256.webp" width="256" height="256" alt=""></picture>
-          <input type="checkbox" name="juegos" value="mundito">
+          <input type="checkbox" name="juegos" value="mundito" checked>
           <span class="name"><b>Mundito</b><small>App para parejas: jueguen y pinten en vivo.</small></span>
           <span class="count" data-count="mundito"><span class="pieces" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Buscamos 12 personas</span></span>
         </label>
@@ -141,7 +141,7 @@
         <div class="trap" aria-hidden="true"><label>No rellenes este campo <input name="apodo" tabindex="-1" autocomplete="off"></label></div>
         <button type="submit">Apuntarme</button>
         <p class="error" id="status" role="status"></p>
-        <p>Al tocar Apuntarme aceptas que usemos tu correo solo para estas pruebas. Puedes borrarte cuando quieras desde cualquier mensaje nuestro. <a href="/testers/privacidad/">Aviso de privacidad</a></p>
+        <p>Al tocar Apuntarme aceptas que usemos tu correo para las pruebas de juegos y apps de Drixwave, también las futuras. Puedes borrarte cuando quieras desde cualquier mensaje nuestro. <a href="/testers/privacidad/">Aviso de privacidad</a></p>
         <noscript><p><strong>Para apuntarte necesitas activar JavaScript en tu navegador.</strong></p></noscript>
       </div>
     </div>
@@ -154,10 +154,10 @@
     <h2 tabindex="-1">Ya casi está</h2>
     <!-- One step on purpose: joining the group with the same Google account also confirms the person (anotarMiembros_ in Codigo.gs). -->
     <div class="mailbox" id="con-grupos" hidden>
-      <h3>Entra al grupo</h3>
-      <p>Toca el botón de cada juego y luego «Unirse al grupo». Usa este mismo Gmail: <b id="enviado-a"></b></p>
+      <h3>Último paso: un solo botón</h3>
+      <p>Toca el botón y luego «Unirse al grupo». Si dice «No tienes permiso», es normal. Usa este mismo Gmail: <b id="enviado-a"></b></p>
       <ul class="joins" id="grupos" role="list"></ul>
-      <p class="spam">Con eso terminas. No hace falta abrir el correo de confirmación.</p>
+      <p class="spam">Con eso terminas, para todos los juegos. No hace falta abrir el correo de confirmación.</p>
     </div>
     <!-- Plan B. The first real person found our message in Spam (2026-12-25). The subject must match ASUNTO in Codigo.gs. -->
     <details class="planb" id="correo-b">
@@ -179,7 +179,7 @@
 <section class="wave steps" aria-labelledby="how">
   <h2 id="how">Qué pasa después</h2>
   <ol role="list">
-    <li class="cannons"><picture><source type="image/avif" srcset="/testers/img/cannons-256.avif"><img src="/testers/img/cannons-256.webp" width="256" height="256" alt="" loading="lazy"></picture><h3>Te apuntas</h3><p>Dejas tu correo y entras al grupo de Google de cada juego con un botón. Nadie más ve quién está en el grupo.</p></li>
+    <li class="cannons"><picture><source type="image/avif" srcset="/testers/img/cannons-256.avif"><img src="/testers/img/cannons-256.webp" width="256" height="256" alt="" loading="lazy"></picture><h3>Te apuntas</h3><p>Dejas tu correo y entras a un solo grupo de Google, que sirve para todos los juegos. Nadie más ve quién está en el grupo.</p></li>
     <li class="shatterlink"><picture><source type="image/avif" srcset="/testers/img/shatterlink-256.avif"><img src="/testers/img/shatterlink-256.webp" width="256" height="256" alt="" loading="lazy"></picture><h3>Te llega la invitación</h3><p>Cuando un juego esté listo para probar, te escribimos con el enlace de la prueba. Todavía no hay fechas.</p></li>
     <li class="mundito"><picture><source type="image/avif" srcset="/testers/img/mundito-256.avif"><img src="/testers/img/mundito-256.webp" width="256" height="256" alt="" loading="lazy"></picture><h3>Lo pruebas 14 días</h3><p>Abre el enlace, acepta la prueba e instala el juego. Déjalo instalado 14 días seguidos y cuéntanos qué falla. Sin aceptar la prueba, no cuenta.</p></li>
   </ol>
