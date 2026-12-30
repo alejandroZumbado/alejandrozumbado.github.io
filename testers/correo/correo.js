@@ -6,8 +6,8 @@ import { burst } from '/testers/efectos.js';
 
 const $ = (id) => document.getElementById(id);
 const texts = JSON.parse($('texts').textContent);
-// Button text of the Cannons test link; shown after the group, which is what gives access.
-const CANNONS = { es: 'Abrir la prueba de Cannons', en: 'Open the Cannons test' };
+// Button text of each open test; shown after the group, which is what gives access.
+const TEST = { es: 'Abrir la prueba de %', en: 'Open the % test' };
 const NAMES = { cannons: 'Cannons', shatterlink: 'Shatterlink', tinted: 'Tinted Showdown', dejafight: 'Déjà Fight', mundito: 'Mundito' };
 
 /** After confirming: each chosen game with the person's own piece falling into place. */
@@ -82,9 +82,13 @@ function start() {
         show(...(r.ok ? [okTitle, okText] : T.malo), true);
         if (r.ok && r.totales) showMine(r.totales, L);
         // totales only lists the chosen games. Unsubscribing sends none, so the link stays hidden.
-        if (r.ok && r.totales && 'cannons' in r.totales && $('c')) {
-          $('c').firstElementChild.textContent = CANNONS[L];
-          $('c').hidden = false;
+        if (r.ok && r.totales) {
+          const rows = [...$('c').querySelectorAll('[data-test]')];
+          for (const row of rows) {
+            row.hidden = !(row.dataset.test in r.totales);
+            row.firstElementChild.textContent = TEST[L].replace('%', NAMES[row.dataset.test]);
+          }
+          $('c').hidden = rows.every((row) => row.hidden);
         }
         if (r.ok && r.grupos?.length) {
           $('gp').textContent = groupText;

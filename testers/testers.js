@@ -83,9 +83,13 @@ form.addEventListener('submit', async (e) => {
       document.querySelector('#con-grupos').hidden = !groups.length;
       showGroups(document.querySelector('#grupos'), groups, T.unirme, (g) => g.url);
       document.querySelector('#correo-b').open = !groups.length; // without groups, the email is the only way
-      // Optional check: a cached older page has no Cannons box.
-      const cannons = document.querySelector('#paso-cannons');
-      if (cannons) cannons.hidden = !data.juegos.includes('cannons');
+      // Only the open tests of the chosen games. Optional check: a cached older page has no such box.
+      const tests = document.querySelector('#paso-pruebas');
+      if (tests) {
+        const rows = [...tests.querySelectorAll('[data-test]')];
+        for (const row of rows) row.hidden = !data.juegos.includes(row.dataset.test);
+        tests.hidden = rows.every((row) => row.hidden);
+      }
       sent = data;
       document.querySelector('#enviado-a').textContent = data.correo;
       startResend();

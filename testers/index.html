@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="/testers/testers.css?v=2">
 <link rel="stylesheet" href="/testers/portada.css?v=2">
 <script type="application/json" id="texts">{"juegos": "Elige al menos un juego.", "falta": "Escribe tu correo.", "correo": "Revisa el correo: tiene que ser como nombre@gmail.com.", "android": "Las pruebas son solo en Android. Marca la casilla si tienes uno.", "mayor": "Solo pueden apuntarse mayores de 18 años.", "cerrado": "Las inscripciones todavía no están abiertas. No guardamos tu correo.", "unirme": "Unirme al grupo de testers", "enviando": "Enviando…", "enviar": "Apuntarme", "lleno": "Hoy se apuntó mucha gente. Prueba de nuevo mañana.", "fallo": "No pudimos apuntarte. Espera un minuto y toca Apuntarme otra vez.", "reenviar": "Reenviar el correo", "reenviarEn": "Reenviar en %", "reenviado": "Listo, pedimos otro envío. Puede tardar un poco; mira también en Spam.", "sinmas": "Ya lo pedimos varias veces. Busca en Spam o escríbenos a drixwave29@gmail.com.", "reenvioFallo": "No pudimos reenviarlo. Prueba otra vez en un momento.", "abierto": "abierto", "sinred": "Parece que no tienes conexión. Conéctate y toca Apuntarme otra vez."}</script>
-<script type="module" src="/testers/testers.js?v=3"></script>
+<script type="module" src="/testers/testers.js?v=4"></script>
 <script type="module" src="/testers/portada.js"></script>
 </head>
 <body>
@@ -79,7 +79,7 @@
     <div class="lead">
       <h1>Juega antes<br> del estreno</h1>
       <p>Ser tester es probar un juego en tu Android antes de que salga en Google Play y contarnos qué falla. Es gratis.</p>
-      <p class="soon">Cannons ya se puede probar. Apúntate y sigue los pasos. De los demás juegos te avisamos por correo.</p>
+      <p class="soon">Cannons, Shatterlink y Tinted Showdown ya se pueden probar. Apúntate y sigue los pasos. De los demás juegos te avisamos por correo.</p>
     </div>
     <button type="button" class="pause" id="pause" data-pause="Pausar" data-play="Animar" aria-label="Pausar" hidden></button>
     <fieldset class="dock" id="juegos">
@@ -159,11 +159,15 @@
       <ul class="joins" id="grupos" role="list"></ul>
       <p class="spam">El grupo sirve para todos los juegos. No hace falta abrir el correo de confirmación.</p>
     </div>
-    <!-- Cannons is the only open test (2026-12-29). testers.js shows this only to people who ticked it. -->
-    <div class="mailbox" id="paso-cannons" hidden>
-      <h3>Después: prueba Cannons</h3>
-      <p>Con este mismo Gmail, toca el botón, acepta ser tester e instala el juego. No te salgas de la prueba durante 14 días.</p>
-      <ul class="joins" role="list"><li><a class="join cannons" href="https://play.google.com/apps/testing/com.drixwave.cannons" target="_blank" rel="noopener noreferrer">Abrir la prueba de Cannons</a></li></ul>
+    <!-- Open tests (2026-12-30). testers.js shows only the games the person ticked. A new open test: add its line here, in the other language and in correo/. -->
+    <div class="mailbox" id="paso-pruebas" hidden>
+      <h3>Después: abre cada prueba</h3>
+      <p>Con este mismo Gmail, toca cada botón, acepta ser tester e instala el juego. No te salgas de las pruebas durante 14 días.</p>
+      <ul class="joins" role="list">
+        <li data-test="cannons"><a class="join cannons" href="https://play.google.com/apps/testing/com.drixwave.cannons" target="_blank" rel="noopener noreferrer">Abrir la prueba de Cannons</a></li>
+        <li data-test="shatterlink"><a class="join shatterlink" href="https://play.google.com/apps/testing/com.drixwave.shatterlink" target="_blank" rel="noopener noreferrer">Abrir la prueba de Shatterlink</a></li>
+        <li data-test="tinted"><a class="join tinted" href="https://play.google.com/apps/testing/com.drixwave.tintedshowdown" target="_blank" rel="noopener noreferrer">Abrir la prueba de Tinted Showdown</a></li>
+      </ul>
       <p>¿Dice que no tienes acceso? Usa el mismo Gmail y prueba más tarde.</p>
     </div>
     <!-- Plan B. The first real person found our message in Spam (2026-12-25). The subject must match ASUNTO in Codigo.gs. -->
@@ -187,7 +191,7 @@
   <h2 id="how">Qué pasa después</h2>
   <ol role="list">
     <li class="cannons"><picture><source type="image/avif" srcset="/testers/img/cannons-256.avif"><img src="/testers/img/cannons-256.webp" width="256" height="256" alt="" loading="lazy"></picture><h3>Te apuntas</h3><p>Dejas tu correo y entras a un solo grupo de Google, que sirve para todos los juegos. Nadie más ve quién está en el grupo.</p></li>
-    <li class="shatterlink"><picture><source type="image/avif" srcset="/testers/img/shatterlink-256.avif"><img src="/testers/img/shatterlink-256.webp" width="256" height="256" alt="" loading="lazy"></picture><h3>Te llega la invitación</h3><p>Cannons ya está abierto: el enlace te sale al apuntarte. De los demás juegos te escribimos cuando estén listos. Todavía no hay fechas.</p></li>
+    <li class="shatterlink"><picture><source type="image/avif" srcset="/testers/img/shatterlink-256.avif"><img src="/testers/img/shatterlink-256.webp" width="256" height="256" alt="" loading="lazy"></picture><h3>Te llega la invitación</h3><p>Cannons, Shatterlink y Tinted Showdown ya están abiertos: los enlaces te salen al apuntarte. De los demás juegos te escribimos cuando estén listos. Todavía no hay fechas.</p></li>
     <li class="mundito"><picture><source type="image/avif" srcset="/testers/img/mundito-256.avif"><img src="/testers/img/mundito-256.webp" width="256" height="256" alt="" loading="lazy"></picture><h3>Lo pruebas 14 días</h3><p>Abre el enlace, acepta la prueba e instala el juego. Déjalo instalado 14 días seguidos y cuéntanos qué falla. Sin aceptar la prueba, no cuenta.</p></li>
   </ol>
 </section>
