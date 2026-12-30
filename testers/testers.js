@@ -83,6 +83,9 @@ form.addEventListener('submit', async (e) => {
       document.querySelector('#con-grupos').hidden = !groups.length;
       showGroups(document.querySelector('#grupos'), groups, T.unirme, (g) => g.url);
       document.querySelector('#correo-b').open = !groups.length; // without groups, the email is the only way
+      // Optional check: a cached older page has no Cannons box.
+      const cannons = document.querySelector('#paso-cannons');
+      if (cannons) cannons.hidden = !data.juegos.includes('cannons');
       sent = data;
       document.querySelector('#enviado-a').textContent = data.correo;
       startResend();

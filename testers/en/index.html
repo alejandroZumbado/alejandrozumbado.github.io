@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="/testers/testers.css?v=2">
 <link rel="stylesheet" href="/testers/portada.css?v=2">
 <script type="application/json" id="texts">{"juegos": "Choose at least one game.", "falta": "Enter your email.", "correo": "Check the email: it should look like name@gmail.com.", "android": "Tests are Android only. Tick the box if you have one.", "mayor": "Only people 18 or older can sign up.", "cerrado": "Sign-ups are not open yet. We did not save your email.", "unirme": "Join the testers group", "enviando": "Sending…", "enviar": "Sign up", "lleno": "Many people signed up today. Try again tomorrow.", "fallo": "We could not sign you up. Wait a minute and tap Sign up again.", "reenviar": "Send the email again", "reenviarEn": "Send again in %", "reenviado": "Done, we asked for another email. It may take a moment; check Spam too.", "sinmas": "We have asked for it several times. Look in Spam or write to us at drixwave29@gmail.com.", "reenvioFallo": "We could not send it again. Try again in a moment.", "abierto": "opened", "sinred": "You seem to be offline. Connect and tap Sign up again."}</script>
-<script type="module" src="/testers/testers.js?v=2"></script>
+<script type="module" src="/testers/testers.js?v=3"></script>
 <script type="module" src="/testers/portada.js"></script>
 </head>
 <body>
@@ -79,7 +79,7 @@
     <div class="lead">
       <h1>Play before<br> launch day</h1>
       <p>Being a tester means trying a game on your Android before it arrives on Google Play and telling us what breaks. It is free.</p>
-      <p class="soon">The tests are not open yet. Sign up and we will email you when they start.</p>
+      <p class="soon">You can test Cannons now. Sign up and follow the steps. We will email you about the other games.</p>
     </div>
     <button type="button" class="pause" id="pause" data-pause="Pause" data-play="Animate" aria-label="Pause" hidden></button>
     <fieldset class="dock" id="juegos">
@@ -154,10 +154,17 @@
     <h2 tabindex="-1">Almost there</h2>
     <!-- One step on purpose: joining the group with the same Google account also confirms the person (anotarMiembros_ in Codigo.gs). -->
     <div class="mailbox" id="con-grupos" hidden>
-      <h3>Last step: one button</h3>
+      <h3>Join the group</h3>
       <p>Tap the button, then “Join group”. A “no permission” message is normal. Use this same Gmail: <b id="enviado-a"></b></p>
       <ul class="joins" id="grupos" role="list"></ul>
-      <p class="spam">That is all. You do not need to open the confirmation email.</p>
+      <p class="spam">The group works for every game. You do not need to open the confirmation email.</p>
+    </div>
+    <!-- Cannons is the only open test (2026-12-29). testers.js shows this only to people who ticked it. -->
+    <div class="mailbox" id="paso-cannons" hidden>
+      <h3>Then: test Cannons</h3>
+      <p>With this same Gmail, tap the button, agree to be a tester and install the game. Do not leave the test for 14 days.</p>
+      <ul class="joins" role="list"><li><a class="join cannons" href="https://play.google.com/apps/testing/com.drixwave.cannons" target="_blank" rel="noopener noreferrer">Open the Cannons test</a></li></ul>
+      <p>Does it say you have no access? Use the same Gmail and try again later.</p>
     </div>
     <!-- Plan B. The first real person found our message in Spam (2026-12-25). The subject must match ASUNTO in Codigo.gs. -->
     <details class="planb" id="correo-b">
@@ -180,7 +187,7 @@
   <h2 id="how">What happens next</h2>
   <ol role="list">
     <li class="cannons"><picture><source type="image/avif" srcset="/testers/img/cannons-256.avif"><img src="/testers/img/cannons-256.webp" width="256" height="256" alt="" loading="lazy"></picture><h3>You sign up</h3><p>Leave your email and join one Google Group that works for every game. Nobody else can see who is in the group.</p></li>
-    <li class="shatterlink"><picture><source type="image/avif" srcset="/testers/img/shatterlink-256.avif"><img src="/testers/img/shatterlink-256.webp" width="256" height="256" alt="" loading="lazy"></picture><h3>You get the invitation</h3><p>When a game is ready to test, we write to you with the link to the test. There are no dates yet.</p></li>
+    <li class="shatterlink"><picture><source type="image/avif" srcset="/testers/img/shatterlink-256.avif"><img src="/testers/img/shatterlink-256.webp" width="256" height="256" alt="" loading="lazy"></picture><h3>You get the invitation</h3><p>Cannons is open now: you get the link when you sign up. We will write to you about the other games when they are ready. There are no dates yet.</p></li>
     <li class="mundito"><picture><source type="image/avif" srcset="/testers/img/mundito-256.avif"><img src="/testers/img/mundito-256.webp" width="256" height="256" alt="" loading="lazy"></picture><h3>You test it for 14 days</h3><p>Open the link, accept the test and install the game. Keep it installed for 14 days in a row and tell us what breaks. If you do not accept the test, it does not count.</p></li>
   </ol>
 </section>
